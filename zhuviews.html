@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="brutal">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>朱研珠语</title>
+    <meta name="description" content="朱研珠语 · 中文随笔与感悟">
+    <link rel="icon" href="bootstrap/zhu.png">
+    <script>
+        const theme = new URLSearchParams(location.search).get('theme');
+        if (['tailwind', 'shadcn', 'material', 'brutal'].includes(theme)) {
+            document.documentElement.dataset.theme = theme;
+        }
+    </script>
+    <link rel="stylesheet" href="zhuviews/styles.css">
+</head>
+<body>
+    <main>
+        <div class="title">
+            <h1>朱研<span>珠语</span></h1>
+            <span lang="en">Zhu Views</span>
+        </div>
+        <section aria-label="感悟">
+            <!-- 新增感悟时，复制下面的 article 到本行下方，更新正文和日期。 -->
+            <article>
+                <blockquote>论文的发表不是工作的结束，<br>而是真正工作的开始！</blockquote>
+                <footer>
+                    <time datetime="2025-06-14">2025.06.14</time>
+                </footer>
+            </article>
+        </section>
+    </main>
+
+    <template id="copy">
+        <button type="button" aria-label="复制这条感悟">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+                <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+            </svg>
+            <span aria-live="polite">复制</span>
+        </button>
+    </template>
+    <script>
+        for (const article of document.querySelectorAll('article')) {
+            const button = document.querySelector('#copy').content.firstElementChild.cloneNode(true);
+            const quote = article.querySelector('blockquote');
+            const label = button.querySelector('span');
+            let reset;
+            button.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(quote.textContent.trim());
+                    label.textContent = '已复制';
+                } catch {
+                    window.getSelection().selectAllChildren(quote);
+                    label.textContent = '请手动复制';
+                }
+                clearTimeout(reset);
+                reset = setTimeout(() => label.textContent = '复制', 2200);
+            });
+            article.querySelector('footer').append(button);
+        }
+    </script>
+</body>
+</html>
